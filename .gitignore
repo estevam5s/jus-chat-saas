@@ -213,3 +213,8 @@ supabase.txt
 .vercel
 /node_modules
 /.next
+
+# uv cache (evita falsos-positivos de scanners; nunca versionar)
+.uv-cache/
+legacy-backend/.uv-cache/
+**/.uv-cache/
