@@ -1,203 +1,103 @@
-# JusChat - Assistente Jurídico com GraphRAG
+<div align="center">
 
-JusChat é um assistente jurídico inteligente baseado em tecnologia GraphRAG (Graph Retrieval Augmented Generation) que utiliza processamento de linguagem natural e grafos de conhecimento para consulta e análise de documentos jurídicos brasileiros.
+<img src="public/brand-logo.png" alt="JusChat" width="130" />
 
-## 📋 Sobre o Projeto
+# JusChat — Assistente Jurídico com IA em Chat
 
-JusChat foi desenvolvido para auxiliar profissionais do direito e interessados na área jurídica a consultar e analisar documentos legais de forma eficiente. O sistema utiliza uma abordagem avançada de RAG (Retrieval Augmented Generation) combinada com banco de dados em grafo para criar uma representação estruturada do conhecimento jurídico, permitindo consultas mais precisas e contextualizadas.
+**Converse com um assistente jurídico com IA: tire dúvidas, analise documentos e pesquise o direito brasileiro com respostas rápidas — num chat simples, com planos.**
 
-O assistente é capaz de:
-- Processar documentos jurídicos (PDFs, TXTs, MDs)
-- Extrair entidades e relações jurídicas
-- Armazenar conhecimento em um grafo semântico
-- Responder perguntas complexas sobre processos e conceitos jurídicos
-- Fornecer respostas fundamentadas com base nos documentos analisados
+O **JusChat** é um **assistente jurídico em formato de chat**: pergunte sobre o direito brasileiro, analise documentos e obtenha respostas objetivas com IA. Foco na simplicidade — conversar e resolver — com autenticação, histórico de conversas e cobrança recorrente.
 
-## 🛠️ Stack Tecnológica
+🔗 **Produção:** [jus-chat-saas.vercel.app](https://jus-chat-saas.vercel.app)
 
-### Backend
-- **FastAPI**: Framework web para APIs
-- **LangChain**: Framework para aplicações baseadas em LLMs
-- **LangGraph**: Orquestração de fluxos de trabalho para agentes de IA
-- **Neo4j**: Banco de dados em grafo para armazenamento de conhecimento
-- **MongoDB**: Banco de dados para armazenamento de histórico de conversas
-- **Amazon Bedrock**: Serviço de LLM (Claude 3.5 Sonnet)
-- **Amazon S3**: Armazenamento de documentos
-- **Amazon SQS**: Fila de mensagens para processamento assíncrono
-- **Amazon Textract**: Extração de texto de documentos PDF
+<br/>
 
-### Frontend
-- **Jinja2**: Engine de templates
-- **TailwindCSS**: Framework CSS para estilização
-- **JavaScript**: Interatividade no frontend
+![Next.js](https://img.shields.io/badge/Next.js-000000?style=for-the-badge&logo=nextdotjs&logoColor=white)
+![React](https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white)
+![Tailwind_CSS](https://img.shields.io/badge/Tailwind_CSS-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white)
+![Supabase](https://img.shields.io/badge/Supabase-3FCF8E?style=for-the-badge&logo=supabase&logoColor=white)
+![IA](https://img.shields.io/badge/IA-8A2BE2?style=for-the-badge&logo=openai&logoColor=white)
+![Stripe](https://img.shields.io/badge/Stripe-635BFF?style=for-the-badge&logo=stripe&logoColor=white)
+![Deploy_Vercel](https://img.shields.io/badge/Deploy_Vercel-000000?style=for-the-badge&logo=vercel&logoColor=white)
+
+</div>
+
+---
+
+## 🎯 O que é o JusChat
+
+Um **chat jurídico com IA**: em vez de navegar por menus, você conversa — pergunta, envia documento, recebe análise e orientação sobre o direito brasileiro.
+
+## 👥 Para quem serve
+
+- **Advogados e estudantes** que querem respostas jurídicas rápidas.
+- **Cidadãos** com dúvidas sobre direitos.
+- Quem prefere **chat** a ferramentas complexas.
 
 ## ✨ Funcionalidades
 
-- **Upload de Documentos**: Carregue documentos jurídicos (PDF, TXT, MD) para alimentar a base de conhecimento
-- **Extração de Conhecimento**: Processamento automático de documentos para extrair entidades e relações jurídicas
-- **Consulta Conversacional**: Interface de chat para realizar perguntas sobre documentos jurídicos
-- **Busca Semântica**: Recuperação de informações baseada em significado, não apenas em palavras-chave
-- **Raciocínio em Grafo**: Utilização da estrutura de grafo para realizar inferências complexas
-- **Geração de Respostas Contextualizadas**: Respostas geradas com base no contexto jurídico brasileiro
+- **Chat com IA** — perguntas e respostas jurídicas (`/app`, `/api/chat`)
+- **Conversas** — histórico (`/api/conversations`)
+- **Admin** — gestão da plataforma (`/app/admin`)
+- **Billing** — planos e assinatura (`/app/billing`)
+- **Legal** — termos/privacidade (`/legal/[doc]`)
 
-## 🧠 Arquitetura do GraphRAG
+## 💳 Billing (Stripe)
 
-O JusChat utiliza uma arquitetura GraphRAG que combina:
+`/api/checkout` → `/api/webhook` (assinado) → `/api/portal`. Limite de mensagens por plano.
 
-1. **Ingestão de Documentos**: Processamento e divisão de documentos em chunks
-2. **Extração de Conhecimento**: Identificação de entidades jurídicas (pessoas, organizações, tribunais, etc.) e suas relações
-3. **Armazenamento em Grafo**: Persistência do conhecimento em um banco de dados Neo4j
-4. **Consulta e Raciocínio**: Workflow de busca, roteamento, geração de subconsultas e resposta final
-5. **Geração Aumentada**: Uso do LLM (Claude 3.5) para gerar respostas precisas com base no conhecimento recuperado
+## 🧰 Stack tecnológica
 
-## Infrastructure as Code
+- **Next.js** (App Router) · **React** · **TypeScript**
+- **Tailwind CSS** + **lucide-react**
+- **Supabase** (Postgres, Auth, RLS)
+- **IA** (`/api/chat`) · **Stripe** · **Vercel**
 
-The repository provides two options for deploying the AWS infrastructure required by the application:
+## 🧭 Rotas principais
 
-1. **Terraform** (in the root directory)
-2. **AWS CDK with Python** (in the `cdk` directory)
+- **Público**: `/`, `/login`, `/2fa`, `/legal/[doc]`
+- **App**: `/app`, `/app/admin`, `/app/billing`
+- **API**: `/api/chat`, `/api/conversations`, `/api/plans`, `/api/checkout`, `/api/subscription`, `/api/portal`, `/api/webhook`, `/api/admin`
 
-Both options create the same AWS resources and provide equivalent functionality. You can choose the option that best fits your workflow and preferences.
+## 🔐 Variáveis de ambiente
 
-### Infrastructure Components
-
-The infrastructure includes the following AWS resources:
-
-- **S3 Bucket**: For storing PDF and text documents
-- **SQS Queue**: For Celery task queue
-- **IAM Role**: For EC2 instances or other AWS services to access the resources
-- **IAM User**: For programmatic access to AWS resources
-- **IAM Policies**: For S3, SQS, Bedrock, and Textract access
-- **AWS Bedrock**: For AI model access and logging configuration
-- **CloudWatch Log Group**: For Bedrock invocation logging
-
-### Terraform vs CDK
-
-#### Terraform
-
-Terraform is a popular infrastructure as code tool that uses a declarative language (HCL) to define resources. The Terraform configuration in this repository:
-
-- Uses official AWS modules from the Terraform Registry
-- Organizes resources into separate files by type
-- Uses variables and outputs for configuration and information sharing
-- Provides a comprehensive README with usage instructions
-
-For more information, see [terraform-README.md](terraform-README.md).
-
-#### AWS CDK
-
-AWS CDK (Cloud Development Kit) allows you to define infrastructure using familiar programming languages. The CDK configuration in this repository:
-
-- Uses Python to define AWS resources
-- Organizes resources into separate stack classes
-- Uses environment variables for configuration
-- Provides a comprehensive README with usage instructions
-
-For more information, see [cdk/README.md](cdk/README.md).
-
-### Getting Started
-
-To get started with either option, refer to the respective README files:
-
-- [Terraform README](terraform-README.md)
-- [CDK README](cdk/README.md)
-
-## 🚀 Instalação e Configuração
-
-### Pré-requisitos
-- Python 3.10+
-- Docker e Docker Compose (para Neo4j e MongoDB)
-- Conta AWS com acesso aos serviços Bedrock, S3, SQS e Textract
-
-### Configuração do Ambiente
-
-1. Clone o repositório:
-```bash
-git clone https://github.com/seu-usuario/juschat.git
-cd juschat
+```env
+NEXT_PUBLIC_SUPABASE_URL=...
+NEXT_PUBLIC_SUPABASE_ANON_KEY=...
+SUPABASE_SERVICE_ROLE_KEY=...
+AI_API_KEY=...
+STRIPE_SECRET_KEY=sk_live_...
+STRIPE_WEBHOOK_SECRET=whsec_...
 ```
 
-2. Crie e ative um ambiente virtual:
-```bash
-python -m venv .venv
-# Windows
-.venv\Scripts\activate
-# Linux/Mac
-source .venv/bin/activate
-```
-
-3. Instale as dependências:
-```bash
-pip install -e .
-```
-
-4. Configure as variáveis de ambiente:
-Copie o arquivo `template.env` para `.env` e preencha com suas credenciais:
-```bash
-cp template.env .env
-```
-
-5. Inicie os serviços com Docker Compose:
-```bash
-docker-compose up -d
-```
-
-## 🔧 Uso
-
-1. Inicie o servidor:
-```bash
-python main.py
-```
-
-2. Acesse a interface web em `http://localhost:8000`
-
-3. Faça upload de documentos jurídicos para alimentar a base de conhecimento
-
-4. Comece a fazer perguntas sobre os documentos carregados
-
-## 🧪 Testes
-
-O JusChat inclui testes unitários para garantir a qualidade e a estabilidade do código. Os testes são focados principalmente nas APIs FastAPI.
-
-### Executando os Testes
-
-Para executar os testes localmente:
+## ▶️ Como rodar localmente
 
 ```bash
-# Instale as dependências de desenvolvimento
-pip install -r requirements-dev.txt
-
-# Execute os testes
-pytest tests/
+npm install\ncp .env.example .env.local   # preencha as variáveis\nnpm run dev
 ```
 
-Para executar os testes com cobertura:
+## 📜 Scripts
 
-```bash
-pytest tests/ --cov=. --cov-report=term
-```
+| Script | Ação |\n|---|---|\n| `npm run dev` | desenvolvimento |\n| `npm run build` | build de produção |\n| `npm run start` | sobe o build |\n| `npm run lint` | lint |
 
-### Estrutura de Testes
+## 🛡️ Segurança
 
-- `tests/conftest.py`: Configuração e fixtures do pytest
-- `tests/test_api.py`: Testes para os endpoints da API FastAPI
+- Autenticação e isolamento de dados por conta (RLS no Supabase).\n- Webhooks de pagamento assinados; chave `service_role` restrita ao servidor.\n- 2FA quando disponível e boas práticas de headers/CSP.
 
-## 🔄 CI/CD
+## 🗺️ Roadmap
 
-O projeto utiliza GitHub Actions para integração contínua e entrega contínua. Os workflows estão configurados para:
-
-1. **Testes Automatizados**: Executa os testes unitários em cada push e pull request
-2. **Análise de Código**: Verifica a qualidade do código com linters como flake8, black e isort
-3. **Relatórios de Cobertura**: Gera relatórios de cobertura de código
-
-Os workflows estão definidos em `.github/workflows/python-tests.yml`.
-
-## ⚠️ Notas
-
-- O banco de dados Neo4j não é implantado pelo Terraform ou CDK. Em vez disso, ele é configurado para ser executado no Docker, conforme mostrado no arquivo `docker-compose.yaml`.
-- Ambas as configurações de infraestrutura criam um usuário IAM com permissões para acessar S3, SQS, Bedrock e Textract. Você pode querer restringir ainda mais essas permissões em um ambiente de produção.
-- Este sistema não substitui o aconselhamento jurídico profissional. As respostas geradas devem ser verificadas por profissionais qualificados.
+- Upload e análise de PDF no chat
+- Citação de artigos/jurisprudência
+- Modelos de resposta por área
+- Histórico pesquisável
 
 ## 📄 Licença
 
-Este projeto está licenciado sob Creative Commons - veja o arquivo LICENSE para mais detalhes.
+Projeto proprietário. Todos os direitos reservados ao autor.
+
+---
+
+<div align="center">
+Feito com ❤ · <a href="https://jus-chat-saas.vercel.app">jus-chat-saas.vercel.app</a>
+</div>

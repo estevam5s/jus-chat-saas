@@ -1,4 +1,6 @@
 import type { Metadata, Viewport } from "next"
+import ChatWidgetMount from "@/components/ChatWidgetMount";
+import { ScrollFX } from "@/components/scroll-fx";
 import { Inter } from "next/font/google"
 import "./globals.css"
 import { AuthProvider } from "@/contexts/auth-context"
@@ -22,9 +24,9 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="pt-BR">
-      <body className={inter.className}>
+      <body className={inter.className}><ScrollFX />
         <AuthProvider>{children}</AuthProvider>
-      </body>
+      <ChatWidgetMount appName="JusChat" accent="#eab308" /></body>
     </html>
   )
 }

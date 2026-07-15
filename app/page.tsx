@@ -1,6 +1,9 @@
 import Link from "next/link"
 import { Scale, MessageSquare, FileText, Search, ShieldCheck, Sparkles, ArrowRight, Check } from "lucide-react"
 import { HomePricing } from "@/components/home-pricing"
+import { NavAuth } from "@/components/nav-auth"
+import { MobileMenu } from "@/components/mobile-menu"
+import { SiteFooter } from "@/components/site-footer"
 
 const FEATURES = [
   { icon: MessageSquare, title: "Chat jurídico", desc: "Tire dúvidas em linguagem natural e receba respostas fundamentadas no direito brasileiro." },
@@ -17,7 +20,7 @@ export default function Home() {
       <header className="sticky top-0 z-40 border-b border-white/5 bg-[#0a0a12]/85 backdrop-blur">
         <div className="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
           <div className="flex items-center gap-2 text-white font-bold">
-            <div className="size-8 rounded-lg bg-brand grid place-items-center"><Scale className="size-5 text-white" /></div>
+            <img src="/brand-logo.png" alt="JusChat" className="size-8 rounded-lg object-contain" />
             JusChat
           </div>
           <nav className="hidden md:flex items-center gap-7 text-sm text-slate-400">
@@ -25,8 +28,10 @@ export default function Home() {
             <a href="#planos" className="hover:text-white transition">Planos</a>
           </nav>
           <div className="flex items-center gap-3">
-            <Link href="/login" className="text-sm text-slate-300 hover:text-white">Entrar</Link>
-            <Link href="/login?mode=signup" className="px-4 py-2 rounded-lg bg-brand hover:bg-brand-dark text-white text-sm font-medium transition">Começar grátis</Link>
+            <div className="hidden md:flex md:items-center md:gap-3">
+              <NavAuth />
+            </div>
+            <MobileMenu />
           </div>
         </div>
       </header>
@@ -83,12 +88,7 @@ export default function Home() {
         </div>
       </section>
 
-      <footer className="border-t border-white/5 px-6 py-8">
-        <div className="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-600">
-          <span>© 2026 JusChat · Assistente jurídico com IA · Não substitui um advogado</span>
-          <Link href="/login" className="hover:text-white">Entrar</Link>
-        </div>
-      </footer>
+      <SiteFooter />
     </main>
   )
 }
