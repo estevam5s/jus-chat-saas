@@ -1,6 +1,13 @@
 import { NextResponse } from "next/server"
 import { createAdminClient } from "@/lib/supabase"
 import { stripeReq, verifyStripeSignature } from "@/lib/saas"
+import { notifyWelcome, notifyCancellation, notifyDunning } from "@/lib/notify-email"
+
+async function emailForUser(db: any, uid?: string | null): Promise<string | null> {
+  if (!uid) return null
+  const { data } = await db.from("profiles").select("email").eq("id", uid).maybeSingle()
+  return (data?.email as string | undefined) || null
+}
 
 export const dynamic = "force-dynamic"
 
@@ -40,7 +47,13 @@ export async function POST(req: Request) {
           updated_at: new Date().toISOString(),
         }, { onConflict: "user_id" })
         await db.from("profiles").update({ is_demo: false, plan_slug: slug }).eq("id", userId)
+        const to = await emailForUser(db, userId); if (to) void notifyWelcome(to)
       }
+    } else if (event.type === "invoice.payment_failed") {
+      const inv = event.data.object, customer = inv.customer
+      await db.from("app_subscriptions").update({ status: "past_due", updated_at: new Date().toISOString() }).eq("stripe_customer_id", customer)
+      const { data: row } = await db.from("app_subscriptions").select("user_id").eq("stripe_customer_id", customer).maybeSingle()
+      if (row?.user_id) { const to = await emailForUser(db, row.user_id); if (to) void notifyDunning(to) }
     } else if (event.type === "customer.subscription.updated" || event.type === "customer.subscription.deleted") {
       const sub = event.data.object, customer = sub.customer, priceId = sub.items?.data?.[0]?.price?.id
       const updates: any = {
@@ -53,6 +66,7 @@ export async function POST(req: Request) {
       await db.from("app_subscriptions").update(updates).eq("stripe_customer_id", customer)
       const { data: row } = await db.from("app_subscriptions").select("user_id,plan_slug").eq("stripe_customer_id", customer).maybeSingle()
       if (row) await db.from("profiles").update({ plan_slug: updates.plan_slug || row.plan_slug }).eq("id", row.user_id)
+      if (event.type === "customer.subscription.deleted" && row?.user_id) { const to = await emailForUser(db, row.user_id); if (to) void notifyCancellation(to) }
     }
     await db.from("app_payment_events").insert({ id: event.id, type: event.type, payload: event })
   } catch (e) {

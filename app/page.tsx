@@ -4,6 +4,8 @@ import { HomePricing } from "@/components/home-pricing"
 import { NavAuth } from "@/components/nav-auth"
 import { MobileMenu } from "@/components/mobile-menu"
 import { SiteFooter } from "@/components/site-footer"
+import { GradientBars } from "@/components/gradient-bars"
+import { FeedbackWidget } from "@/components/feedback-widget"
 
 const FEATURES = [
   { icon: MessageSquare, title: "Chat jurídico", desc: "Tire dúvidas em linguagem natural e receba respostas fundamentadas no direito brasileiro." },
@@ -36,24 +38,26 @@ export default function Home() {
         </div>
       </header>
 
-      <section className="relative px-6 pt-20 pb-24 overflow-hidden">
-        <div className="pointer-events-none absolute -top-32 left-1/2 -translate-x-1/2 w-[700px] h-[500px] rounded-full bg-brand/15 blur-[120px]" />
-        <div className="relative max-w-4xl mx-auto text-center">
-          <span className="inline-flex items-center gap-2 rounded-full border border-brand/30 bg-brand/10 px-4 py-1.5 text-xs text-brand-light">
+      <section className="relative flex flex-col items-center overflow-hidden px-6 pt-24 pb-28">
+        <GradientBars />
+        <div className="pointer-events-none absolute inset-0 z-[1] bg-gradient-to-b from-[#0a0a14]/40 via-[#0a0a14]/70 to-[#0a0a14]" />
+        <div className="relative z-10 mx-auto max-w-3xl text-center">
+          <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-1.5 text-xs text-brand-light backdrop-blur-sm">
             <Scale className="size-3.5" /> Assistente jurídico com inteligência artificial
           </span>
-          <h1 className="mt-6 text-4xl sm:text-6xl font-bold tracking-tight text-white">
-            Tire dúvidas jurídicas <span className="text-brand-light">com IA</span>, em segundos.
+          <h1 className="mt-8 leading-tight tracking-tight text-white">
+            <span className="block text-[clamp(1.75rem,6vw,3.75rem)] font-semibold">Tire dúvidas jurídicas</span>
+            <span className="block font-serif text-[clamp(1.75rem,6vw,3.75rem)] italic text-brand-light">com IA, em segundos.</span>
           </h1>
-          <p className="mt-5 text-lg text-slate-400 max-w-2xl mx-auto">
-            O JusChat ajuda você a pesquisar, entender e analisar questões do direito brasileiro com respostas fundamentadas — e seu histórico de conversas sempre à mão.
+          <p className="mx-auto mt-6 max-w-2xl text-lg text-slate-300">
+            O JusChat ajuda você a pesquisar, entender e analisar questões do direito brasileiro com respostas fundamentadas — e seu histórico sempre à mão.
           </p>
-          <div className="mt-8 flex flex-col sm:flex-row gap-3 justify-center">
-            <Link href="/login?mode=signup" className="px-6 py-3 rounded-lg bg-brand hover:bg-brand-dark text-white font-medium flex items-center justify-center gap-2">Começar grátis <ArrowRight className="size-4" /></Link>
-            <a href="#planos" className="px-6 py-3 rounded-lg border border-white/10 hover:bg-white/5 text-white font-medium">Ver planos</a>
+          <div className="mt-9 flex flex-col justify-center gap-3 sm:flex-row">
+            <Link href="/login?mode=signup" className="flex items-center justify-center gap-2 rounded-lg bg-brand px-6 py-3 font-medium text-white transition hover:bg-brand-dark">Começar grátis <ArrowRight className="size-4" /></Link>
+            <a href="#planos" className="rounded-lg border border-white/15 px-6 py-3 font-medium text-white transition hover:bg-white/5">Ver planos</a>
           </div>
-          <p className="mt-4 text-xs text-slate-600">7 dias grátis no nível Pro · Sem cartão · Cancele quando quiser</p>
-          <p className="mt-6 text-[11px] text-slate-600 max-w-xl mx-auto">⚖️ O JusChat é uma ferramenta de apoio à pesquisa e não substitui a orientação de um advogado.</p>
+          <p className="mt-4 text-xs text-slate-500">7 dias grátis no nível Pro · Sem cartão · Cancele quando quiser</p>
+          <p className="mx-auto mt-6 max-w-xl text-[11px] text-slate-500">⚖️ O JusChat é uma ferramenta de apoio à pesquisa e não substitui a orientação de um advogado.</p>
         </div>
       </section>
 
@@ -89,6 +93,7 @@ export default function Home() {
       </section>
 
       <SiteFooter />
+      <FeedbackWidget />
     </main>
   )
 }
