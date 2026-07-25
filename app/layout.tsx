@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next"
-import ChatWidgetMount from "@/components/ChatWidgetMount";
+import ChatwootLoader from './ChatwootLoader'
 import { ScrollFX } from "@/components/scroll-fx";
 import { CookieConsent } from "@/components/cookie-consent";
 import { Inter } from "next/font/google"
@@ -44,7 +44,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
       {css && <head><style dangerouslySetInnerHTML={{ __html: css }} /></head>}
       <body className={inter.className}><ScrollFX />
         <AuthProvider>{children}</AuthProvider>
-      <ChatWidgetMount appName="JusChat" accent="#4f46e5" /><CookieConsent /></body>
+      <ChatwootLoader /><CookieConsent /></body>
     </html>
   )
 }
