@@ -218,3 +218,7 @@ supabase.txt
 .uv-cache/
 legacy-backend/.uv-cache/
 **/.uv-cache/
+
+# macOS FAT junk
+._*
+.DS_Store
